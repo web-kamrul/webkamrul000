@@ -4,6 +4,7 @@ import html
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://web-kamrul.github.io/webkamrul000/"
@@ -11,12 +12,6 @@ MAIN = "https://webkamrul.com/"
 CAL = "https://calendly.com/webkamrul000111/30-min-free-consultation"
 WA = "https://wa.me/8801750300958"
 MAIL = "contact@webkamrul.com"
-
-# Contact form: same receiver as webkamrul.com (Google Apps Script, then Google Sheet and email).
-# These three values are public by design. The Turnstile secret lives only in the Apps Script.
-FORM_URL = "https://script.google.com/macros/s/AKfycbxQzr256wS1WDAzIaWy0maA1b3BMHkMG4LzyCg4-ojT6L29CxVlro_i67SFeXpWaMlbOw/exec"
-FORM_TOKEN = "wk_9bwFzd8iT22lN8eLoHAqmTqr"
-FORM_SITEKEY = "0x4AAAAAAGtdncGzjI-Wv3G5"
 
 # ===================== Icons =====================
 ICONS = {
@@ -369,20 +364,14 @@ def insights():
 def contact():
     r = "../"
     steps = [("mail", "Within 24 hours", "I reply myself", "I read your message and come back with a few questions or a time to talk."), ("phone", "Free, 30 minutes", "We have a call", "We talk about your business, what is not working today and what would help first."), ("doc", "Before any work", "You get a clear quote", "Pages, features, price and launch date, written in plain words.")]
-    opts = "".join(f"<option>{o}</option>" for o in ["New website", "Online store", "AI chatbot", "Lead and booking automation", "Local SEO", "Website maintenance", "Not sure yet"])
+    topics = [("New website", "a new website"), ("Online store", "an online store"), ("AI chatbot", "an AI chatbot"), ("Booking automation", "lead and booking automation"), ("Local SEO", "local SEO"), ("Website care", "website maintenance")]
+    chips = "".join(f'<a href="{WA}?text={quote(f"Hi Kamrul, I need help with {t}.")}" target="_blank" rel="noopener">{n}</a>' for n, t in topics)
     body = f'''<section class="contact"><div><nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a>/<b>Contact</b></nav><h1 class="h1-s" data-words>Let’s talk about your <em>website.</em></h1><p class="lead" data-up>Tell me what you need. You will always talk to me directly, never a call centre.</p>
 <ul class="ways"><li>{circ("mail")}<div><p class="cap">Email</p><a href="mailto:{MAIL}">{MAIL}</a></div></li><li>{circ("chat")}<div><p class="cap">WhatsApp and phone</p><a href="{WA}" target="_blank" rel="noopener">+880 1750-300958</a></div></li><li>{circ("pin")}<div><p class="cap">Based in</p><b>Sylhet, Bangladesh (GMT+6)</b></div></li></ul>
 <div class="note"><img src="../assets/img/kamrul-96.webp" alt="" width="44" height="44"><div><b>You will hear from Kamrul</b><p class="sm">Usual reply time: within 24 hours</p></div></div></div>
-<form class="form" data-endpoint="{FORM_URL}" data-token="{FORM_TOKEN}" data-sitekey="{FORM_SITEKEY}"><h2 class="h4">Start a conversation</h2><p class="txt">Fill this in and it comes straight to me. I usually reply within 24 hours.</p><div class="fields">
-<div><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required placeholder="Alex Morgan"></div>
-<div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="alex@company.com"></div>
-<div><label for="company">Business name</label><input id="company" name="company" autocomplete="organization" placeholder="Optional"></div>
-<div><label for="website">Current website</label><input id="website" name="website" placeholder="Optional"></div>
-<div class="full"><label for="topic">What can I help with?</label><select id="topic" name="topic">{opts}</select></div>
-<div class="full"><label for="message">Tell me a little more</label><textarea id="message" name="message" required placeholder="What does your business do, and what should the website bring you?"></textarea></div>
-<div class="trap" aria-hidden="true"><label for="company_url">Leave this empty</label><input id="company_url" name="company_url" tabindex="-1" autocomplete="off"></div></div>
-<div class="ts"></div><p class="msg" role="status" aria-live="polite"></p>
-<div class="send"><button class="btn lime" type="submit" value="send"><span class="lbl">Send message</span>{circ()}</button><button class="btn line" style="background:var(--sand)" type="submit" value="whatsapp">Use WhatsApp{circ("chat")}</button><p class="sm">Your details are only used to reply to you. See the <a href="{MAIN}privacy-policy/" target="_blank" rel="noopener" style="text-decoration:underline">privacy policy</a>.</p></div></form></section>
+<div class="panel talk" data-up>{pic(r, "approach", eager=True)}<p class="pill glass"><span class="dot pulse"></span>Free, 30 minutes</p>
+<div><h2>Book a call and let’s <em>plan it.</em></h2>{ticks(["Pick a time that suits your time zone", "Tell me what is not working today", "Leave with a clear next step, no pressure"])}
+{btn("Choose a time", CAL, "lime wide")}<p class="cap">Or pick a topic and message me on WhatsApp</p><div class="topics">{chips}</div></div></div></section>
 <section class="panel green glow next"><div class="head"><h2 data-words style="margin:0">What happens <em>next.</em></h2><p class="lead">No pressure and no sales pitch. Just a clear path from your message to a plan you can say yes or no to.</p></div>
 <ol class="g3">{"".join(f'<li data-up style="--i:{i}"><p class="cap">{circ(k)}{i + 1:02d} · {w}</p><h3>{t}</h3><p class="txt">{d}</p></li>' for i, (k, w, t, d) in enumerate(steps))}</ol></section>'''
     end = f'<section class="panel cta" style="padding-top:136px">{pic(r, "cta")}{footer(r, True)}</section>'
