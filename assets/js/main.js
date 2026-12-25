@@ -1,253 +1,122 @@
-/**
-* Template Name: Personal
-* Updated: Sep 18 2023 with Bootstrap v5.3.2
-* Template URL: https://bootstrapmade.com/personal-free-resume-bootstrap-template/
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
-(function() {
-  "use strict";
+(function () {
+	'use strict';
+	var root = document.documentElement;
+	var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
-  /**
-   * Easy selector helper function
-   */
-  const select = (el, all = false) => {
-    el = el.trim()
-    if (all) {
-      return [...document.querySelectorAll(el)]
-    } else {
-      return document.querySelector(el)
-    }
-  }
+	/* ===================== Theme ===================== */
+	$$('[data-theme-toggle]').forEach(function (b) {
+		b.addEventListener('click', function () {
+			var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+			root.dataset.theme = next;
+			try { localStorage.setItem('wk-theme', next); } catch (e) {}
+		});
+	});
 
-  /**
-   * Easy event listener function
-   */
-  const on = (type, el, listener, all = false) => {
-    let selectEl = select(el, all)
+	/* ===================== Mobile Menu ===================== */
+	var bar = document.querySelector('.bar');
+	var burger = document.querySelector('.burger');
+	function menu(open) {
+		bar.classList.toggle('open', open);
+		burger.setAttribute('aria-expanded', open);
+	}
+	burger.addEventListener('click', function () { menu(!bar.classList.contains('open')); });
+	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+	document.addEventListener('click', function (e) { if (!bar.contains(e.target)) menu(false); });
 
-    if (selectEl) {
-      if (all) {
-        selectEl.forEach(e => e.addEventListener(type, listener))
-      } else {
-        selectEl.addEventListener(type, listener)
-      }
-    }
-  }
+	/* ===================== Split Text Into Words ===================== */
+	function split(el) {
+		var n = 0;
+		(function walk(node) {
+			Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+				if (c.nodeType === 1) return walk(c);
+				if (c.nodeType !== 3) return;
+				var f = document.createDocumentFragment();
+				c.data.split(/(\s+)/).forEach(function (t) {
+					if (!t) return;
+					if (/^\s+$/.test(t)) return f.appendChild(document.createTextNode(' '));
+					var s = document.createElement('span');
+					s.className = 'w';
+					s.style.setProperty('--n', n++);
+					s.textContent = t;
+					f.appendChild(s);
+				});
+				node.replaceChild(f, c);
+			});
+		})(el);
+	}
+	$$('[data-words], [data-ink]').forEach(split);
 
-  /**
-   * Scrolls to an element with header offset
-   */
-  const scrollto = (el) => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    })
-  }
+	/* ===================== Reveal On Scroll ===================== */
+	var io = new IntersectionObserver(function (list) {
+		list.forEach(function (x) {
+			if (!x.isIntersecting) return;
+			x.target.classList.add('in');
+			io.unobserve(x.target);
+		});
+	}, { rootMargin: '0px 0px -8% 0px' });
+	$$('[data-up], [data-words]').forEach(function (el) { io.observe(el); });
 
-  /**
-   * Mobile nav toggle
-   */
-  on('click', '.mobile-nav-toggle', function(e) {
-    select('#navbar').classList.toggle('navbar-mobile')
-    this.classList.toggle('bi-list')
-    this.classList.toggle('bi-x')
-  })
+	/* ===================== Scroll Ink and Parallax ===================== */
+	var inks = $$('[data-ink]').map(function (el) { return { el: el, w: $$('.w', el) }; });
+	var pics = calm ? [] : $$('.photo img');
+	var queued = false;
+	function paint() {
+		queued = false;
+		var h = innerHeight;
+		inks.forEach(function (o) {
+			var r = o.el.getBoundingClientRect();
+			var p = (h * 0.85 - r.top) / (h * 0.45 + r.height * 0.5);
+			var on = Math.round(Math.max(0, Math.min(1, p)) * o.w.length);
+			o.w.forEach(function (s, i) { s.classList.toggle('on', i < on); });
+		});
+		pics.forEach(function (img) {
+			var r = img.parentNode.getBoundingClientRect();
+			if (r.bottom < 0 || r.top > h) return;
+			var p = Math.max(0, Math.min(1, (h - r.top) / (h + r.height)));
+			img.style.transform = 'translateY(' + (-p * 13.7).toFixed(2) + '%)';
+		});
+	}
+	function queue() { if (!queued) { queued = true; requestAnimationFrame(paint); } }
+	addEventListener('scroll', queue, { passive: true });
+	addEventListener('resize', queue);
+	paint();
 
-  /**
-   * Scrool with ofset on links with a class name .scrollto
-   */
-  on('click', '#navbar .nav-link', function(e) {
-    let section = select(this.hash)
-    if (section) {
-      e.preventDefault()
+	/* ===================== FAQ: One Open At A Time ===================== */
+	$$('.faq details').forEach(function (d, i, all) {
+		d.addEventListener('toggle', function () {
+			if (d.open) all.forEach(function (o) { if (o !== d) o.open = false; });
+		});
+	});
 
-      let navbar = select('#navbar')
-      let header = select('#header')
-      let sections = select('section', true)
-      let navlinks = select('#navbar .nav-link', true)
+	/* ===================== Local Times ===================== */
+	function clocks() {
+		$$('[data-tz]').forEach(function (el) {
+			el.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: el.dataset.tz }).format(new Date());
+		});
+	}
+	clocks();
+	setInterval(clocks, 30000);
 
-      navlinks.forEach((item) => {
-        item.classList.remove('active')
-      })
-
-      this.classList.add('active')
-
-      if (navbar.classList.contains('navbar-mobile')) {
-        navbar.classList.remove('navbar-mobile')
-        let navbarToggle = select('.mobile-nav-toggle')
-        navbarToggle.classList.toggle('bi-list')
-        navbarToggle.classList.toggle('bi-x')
-      }
-
-      if (this.hash == '#header') {
-        header.classList.remove('header-top')
-        sections.forEach((item) => {
-          item.classList.remove('section-show')
-        })
-        return;
-      }
-
-      if (!header.classList.contains('header-top')) {
-        header.classList.add('header-top')
-        setTimeout(function() {
-          sections.forEach((item) => {
-            item.classList.remove('section-show')
-          })
-          section.classList.add('section-show')
-
-        }, 350);
-      } else {
-        sections.forEach((item) => {
-          item.classList.remove('section-show')
-        })
-        section.classList.add('section-show')
-      }
-
-      scrollto(this.hash)
-    }
-  }, true)
-
-  /**
-   * Activate/show sections on load with hash links
-   */
-  window.addEventListener('load', () => {
-    if (window.location.hash) {
-      let initial_nav = select(window.location.hash)
-
-      if (initial_nav) {
-        let header = select('#header')
-        let navlinks = select('#navbar .nav-link', true)
-
-        header.classList.add('header-top')
-
-        navlinks.forEach((item) => {
-          if (item.getAttribute('href') == window.location.hash) {
-            item.classList.add('active')
-          } else {
-            item.classList.remove('active')
-          }
-        })
-
-        setTimeout(function() {
-          initial_nav.classList.add('section-show')
-        }, 350);
-
-        scrollto(window.location.hash)
-      }
-    }
-  });
-
-  /**
-   * Skills animation
-   */
-  let skilsContent = select('.skills-content');
-  if (skilsContent) {
-    new Waypoint({
-      element: skilsContent,
-      offset: '80%',
-      handler: function(direction) {
-        let progress = select('.progress .progress-bar', true);
-        progress.forEach((el) => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%'
-        });
-      }
-    })
-  }
-
-  /**
-   * Testimonials slider
-   */
-  new Swiper('.testimonials-slider', {
-    speed: 600,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false
-    },
-    slidesPerView: 'auto',
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    },
-    breakpoints: {
-      320: {
-        slidesPerView: 1,
-        spaceBetween: 20
-      },
-
-      1200: {
-        slidesPerView: 3,
-        spaceBetween: 20
-      }
-    }
-  });
-
-  /**
-   * Porfolio isotope and filter
-   */
-  window.addEventListener('load', () => {
-    let portfolioContainer = select('.portfolio-container');
-    if (portfolioContainer) {
-      let portfolioIsotope = new Isotope(portfolioContainer, {
-        itemSelector: '.portfolio-item',
-        layoutMode: 'fitRows'
-      });
-
-      let portfolioFilters = select('#portfolio-flters li', true);
-
-      on('click', '#portfolio-flters li', function(e) {
-        e.preventDefault();
-        portfolioFilters.forEach(function(el) {
-          el.classList.remove('filter-active');
-        });
-        this.classList.add('filter-active');
-
-        portfolioIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-      }, true);
-    }
-
-  });
-
-  /**
-   * Initiate portfolio lightbox 
-   */
-  const portfolioLightbox = GLightbox({
-    selector: '.portfolio-lightbox'
-  });
-
-  /**
-   * Initiate portfolio details lightbox 
-   */
-  const portfolioDetailsLightbox = GLightbox({
-    selector: '.portfolio-details-lightbox',
-    width: '90%',
-    height: '90vh'
-  });
-
-  /**
-   * Portfolio details slider
-   */
-  new Swiper('.portfolio-details-slider', {
-    speed: 400,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    }
-  });
-
-  /**
-   * Initiate Pure Counter 
-   */
-  new PureCounter();
-
-})()
+	/* ===================== Messages (WhatsApp or Email) ===================== */
+	var WA = 'https://wa.me/8801750300958?text=';
+	var ask = document.querySelector('.ask form');
+	if (ask) ask.addEventListener('submit', function (e) {
+		e.preventDefault();
+		open(WA + encodeURIComponent('Hi Kamrul, ' + ask.q.value.trim()), '_blank', 'noopener');
+	});
+	var form = document.querySelector('.form');
+	if (form) form.addEventListener('submit', function (e) {
+		e.preventDefault();
+		var v = function (k) { return form.elements[k].value.trim(); };
+		var text = 'Hi Kamrul, I am ' + v('name') + (v('company') ? ' from ' + v('company') : '') + '.\n'
+			+ 'I need help with: ' + v('topic') + '\n'
+			+ (v('website') ? 'Website: ' + v('website') + '\n' : '')
+			+ 'Email: ' + v('email') + '\n\n' + v('message');
+		if (e.submitter && e.submitter.value === 'email') {
+			location.href = 'mailto:contact@webkamrul.com?subject=' + encodeURIComponent('New enquiry: ' + v('topic')) + '&body=' + encodeURIComponent(text);
+		} else {
+			open(WA + encodeURIComponent(text), '_blank', 'noopener');
+		}
+	});
+})();
