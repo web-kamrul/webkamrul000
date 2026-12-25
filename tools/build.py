@@ -4,7 +4,6 @@ import html
 import json
 import re
 from pathlib import Path
-from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://web-kamrul.github.io/webkamrul000/"
@@ -307,7 +306,7 @@ def about():
     places = [("green", "Home base", "Asia/Dhaka", "Sylhet", "Bangladesh, GMT+6<br>Where every project is built"), ("", "Clients", "Europe/London", "UK", "London time shown<br>Calls in your morning or afternoon"), ("", "Clients", "Australia/Sydney", "Australia", "Sydney time shown<br>Calls in your afternoon")]
     body = f'''<section class="intro"><div class="intro-l"><nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a>/<b>About</b></nav><h1 class="h1-s" data-words>Hi, I’m <em>Kamrul.</em></h1><p class="lead" data-up>WordPress web designer and AI automation expert. No account managers and no middlemen, just one person who builds your site and stays around after.</p>
 <div class="facts"><div><p class="h4">6+</p><p class="sm">Years of experience</p></div><div><p class="h4">500+</p><p class="sm">Projects delivered</p></div><div><p class="h4">1:1</p><p class="sm">Direct work with me</p></div></div></div>
-<div class="panel intro-r">{pic(r, "about", eager=True, w=1300, h=1600)}<img class="face" src="../assets/img/kamrul-cut.webp" alt="Portrait of Kamrul Islam" width="600" height="600"><p class="pill glass" style="background:rgba(6,18,12,.55)"><span class="dot pulse"></span>Available for new projects</p></div></section>
+<div class="panel intro-r"><img class="face" src="../assets/img/kamrul-about.webp" alt="Kamrul Islam smiling in a white polo shirt" width="600" height="600" fetchpriority="high"><p class="pill glass" style="background:rgba(6,18,12,.55)"><span class="dot pulse"></span>Available for new projects</p></div></section>
 <section class="sec"><div class="wrap"><div class="split topline">{cap(1, "My story")}<h2 class="say" data-ink>I kept seeing the same problem. A business pays for a nice website, but calls go unanswered and forms sit in an inbox. So I started building websites that also answer, book and follow up.</h2></div>
 <ol class="line5">{"".join(f'<li data-up style="--i:{i}"><div class="num">{a}</div><h3>{b}</h3><p class="txt">{c}</p></li>' for i, (a, b, c) in enumerate(line))}</ol></div></section>
 <section class="sec"><div class="wrap">{head(2, "Reviews", "What clients say <em>after</em> delivery.", "Every review comes from a client who paid for an order on Fiverr. All 179 of them are five stars.")}
@@ -364,14 +363,9 @@ def insights():
 def contact():
     r = "../"
     steps = [("mail", "Within 24 hours", "I reply myself", "I read your message and come back with a few questions or a time to talk."), ("phone", "Free, 30 minutes", "We have a call", "We talk about your business, what is not working today and what would help first."), ("doc", "Before any work", "You get a clear quote", "Pages, features, price and launch date, written in plain words.")]
-    topics = [("New website", "a new website"), ("Online store", "an online store"), ("AI chatbot", "an AI chatbot"), ("Booking automation", "lead and booking automation"), ("Local SEO", "local SEO"), ("Website care", "website maintenance")]
-    chips = "".join(f'<a href="{WA}?text={quote(f"Hi Kamrul, I need help with {t}.")}" target="_blank" rel="noopener">{n}</a>' for n, t in topics)
     body = f'''<section class="contact"><div><nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a>/<b>Contact</b></nav><h1 class="h1-s" data-words>Let’s talk about your <em>website.</em></h1><p class="lead" data-up>Tell me what you need. You will always talk to me directly, never a call centre.</p>
-<ul class="ways"><li>{circ("mail")}<div><p class="cap">Email</p><a href="mailto:{MAIL}">{MAIL}</a></div></li><li>{circ("chat")}<div><p class="cap">WhatsApp and phone</p><a href="{WA}" target="_blank" rel="noopener">+880 1750-300958</a></div></li><li>{circ("pin")}<div><p class="cap">Based in</p><b>Sylhet, Bangladesh (GMT+6)</b></div></li></ul>
-<div class="note"><img src="../assets/img/kamrul-96.webp" alt="" width="44" height="44"><div><b>You will hear from Kamrul</b><p class="sm">Usual reply time: within 24 hours</p></div></div></div>
-<div class="panel talk" data-up>{pic(r, "approach", eager=True)}<p class="pill glass"><span class="dot pulse"></span>Free, 30 minutes</p>
-<div><h2>Book a call and let’s <em>plan it.</em></h2>{ticks(["Pick a time that suits your time zone", "Tell me what is not working today", "Leave with a clear next step, no pressure"])}
-{btn("Choose a time", CAL, "lime wide")}<p class="cap">Or pick a topic and message me on WhatsApp</p><div class="topics">{chips}</div></div></div></section>
+<div class="acts" data-up>{btn("Book a free call", CAL)}{btn("Message on WhatsApp", WA, "line", "chat")}</div></div>
+<ul class="ways"><li>{circ("mail")}<div><p class="cap">Email</p><a href="mailto:{MAIL}">{MAIL}</a></div></li><li>{circ("chat")}<div><p class="cap">WhatsApp and phone</p><a href="{WA}" target="_blank" rel="noopener">+880 1750-300958</a></div></li><li>{circ("pin")}<div><p class="cap">Based in</p><b>Sylhet, Bangladesh (GMT+6)</b></div></li></ul></section>
 <section class="panel green glow next"><div class="head"><h2 data-words style="margin:0">What happens <em>next.</em></h2><p class="lead">No pressure and no sales pitch. Just a clear path from your message to a plan you can say yes or no to.</p></div>
 <ol class="g3">{"".join(f'<li data-up style="--i:{i}"><p class="cap">{circ(k)}{i + 1:02d} · {w}</p><h3>{t}</h3><p class="txt">{d}</p></li>' for i, (k, w, t, d) in enumerate(steps))}</ol></section>'''
     end = f'<section class="panel cta" style="padding-top:136px">{pic(r, "cta")}{footer(r, True)}</section>'
