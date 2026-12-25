@@ -165,6 +165,7 @@ def page(path, title, desc, body, canonical=None, end=None, kind="website", root
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canonical or SITE + path}">
+<meta property="og:site_name" content="WebKamrul">
 <meta property="og:type" content="{kind}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{html.escape(desc)}">
@@ -172,7 +173,8 @@ def page(path, title, desc, body, canonical=None, end=None, kind="website", root
 <meta property="og:image" content="{SITE}assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f3d2e">
-<link rel="icon" href="{root}assets/img/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{root}assets/img/favicon.png?v={ver("img/favicon.png")}">
+<link rel="apple-touch-icon" href="{root}assets/img/favicon.png?v={ver("img/favicon.png")}">
 <link rel="preload" href="{root}assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/css/style.css?v={ver("css/style.css")}">
 <script>(function(d){{d.classList.add('js');try{{var t=localStorage.getItem('wk-theme');if(t)d.dataset.theme=t}}catch(e){{}}}})(document.documentElement)</script>
@@ -248,7 +250,7 @@ def home():
 </div></section>
 <section class="sec"><div class="wrap">{head(7, "Insights", "Notes from the <em>workbench.</em>", extra=btn("All insights", "insights/", "line"))}<div class="g3">{"".join(post_card(r, p, i) for i, p in enumerate(POSTS[:3]))}</div></div></section>'''
     ld = {"@context": "https://schema.org", "@type": "Person", "name": "Kamrul Islam", "alternateName": "WebKamrul", "jobTitle": "WordPress Web Designer and AI Automation Expert", "url": MAIN, "image": SITE + "assets/img/kamrul.webp", "sameAs": ["https://www.linkedin.com/in/web-kamrul/", "https://www.fiverr.com/webexpertkamrul", "https://github.com/web-kamrul", "https://www.facebook.com/webkamrul000", "https://www.instagram.com/webkamrul/"]}
-    page("", "Kamrul Islam | Web Designer and AI Automation Expert", "Portfolio of Kamrul Islam (WebKamrul). Fast WordPress websites, AI chatbots and booking automations for small businesses in the US, UK and Australia.", body, extra=f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
+    page("", "Kamrul Islam: WordPress Web Designer and AI Expert", "WordPress web designer with 6+ years of experience. I build fast websites, AI chatbots and booking automations for small businesses. Book a free call.", body, extra=f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
 
 
 # ===================== Services =====================
@@ -288,7 +290,7 @@ def services():
 {blocks}
 <section class="sec"><div class="wrap">{head(5, "Ways to start", "Ways to work <em>together.</em>", "Start small and add more later, or get the full setup from day one. You always see the price first.")}<div class="g3">{cards}</div></div></section>
 <section class="sec"><div class="wrap faq"><div class="faq-l">{cap(6, "FAQ")}<h2 data-words>Questions, <em>answered.</em></h2><p class="lead">Can’t find what you’re looking for? Write to me and I will reply personally.</p>{btn(MAIL, "mailto:" + MAIL, "line")}</div><div>{qs}</div></div></section>'''
-    page("services/", "Services | WebKamrul", "WordPress websites, WooCommerce stores, AI chatbots, booking automation, local SEO and website care by Kamrul Islam.", body)
+    page("services/", "Web Design, AI Chatbot and Local SEO Services | WebKamrul", "WordPress websites, WooCommerce stores, AI chatbots, booking automation, local SEO and website care by Kamrul Islam.", body)
 
 
 # ===================== Work =====================
@@ -298,7 +300,7 @@ def work():
 <div class="plain-row"><h1 data-words>Websites you can open and <em>try.</em></h1><p class="lead" data-up>Twelve live client websites for trades, engineering firms, a medical centre and agencies, across five countries.</p></div>
 <a class="feat" href="{f[4]}" target="_blank" rel="noopener" data-up><div class="pic"><img src="../assets/img/{f[1]}.webp" alt="{f[0]} website homepage" width="1536" height="861"><span class="tag">{f[2]}</span></div><div class="feat-b"><p class="meta sm"><b class="cap new">Featured</b><span>{f[3]}</span></p><h2>{f[0]}</h2><p class="lead">{f[5]}</p><span class="btn">Visit website{circ()}</span></div></a>
 <h2 class="more">More client websites</h2><div class="g3">{"".join(work_card(r, w, i % 3) for i, w in enumerate(WORK[1:]))}<a class="svc deep" href="../contact/" data-up><div class="svc-top"><span class="ic">{ic("arrow")}</span></div><h3>Your website could be next.</h3><p class="txt">Tell me your industry and I will share the closest examples I have.</p></a></div></div></section>'''
-    page("work/", "Work | WebKamrul", "Twelve live client websites designed and built by Kamrul Islam for businesses in Australia, New Zealand, the UAE, Jamaica and Bangladesh.", body)
+    page("work/", "WordPress Website Portfolio: 12 Live Projects | WebKamrul", "Twelve live client websites designed and built by Kamrul Islam for businesses in Australia, New Zealand, the UAE, Jamaica and Bangladesh.", body)
 
 
 # ===================== About =====================
@@ -321,7 +323,7 @@ def about():
 <section class="sec"><div class="wrap">{head(3, "Time zones", "One desk, <em>many</em> time zones.", "I plan calls around your day and keep you updated by WhatsApp, email or video.")}
 <div class="g3">{"".join(f'<div class="place {c}" data-up style="--i:{i}"><div class="place-t"><span class="pill" style="padding:0"><span class="dot"></span>{k}</span><span class="cap" data-tz="{z}"></span></div><h3>{t}</h3><p class="txt">{d}</p></div>' for i, (c, k, z, t, d) in enumerate(places))}</div></div></section>
 <section class="panel band"><div>{cap(4, "Client work")}<h2 data-words>See the work for <em>yourself.</em></h2><p class="lead">Twelve live websites you can open and try, from roofing in Melbourne to a medical centre in the UAE.</p><div class="acts">{btn("See my work", "../work/", "lime")}</div></div><img class="band-pic" src="../assets/img/mist.webp" alt="" width="1300" height="868" loading="lazy"></section>'''
-    page("about/", "About Kamrul | WebKamrul", "Kamrul Islam is a WordPress web designer and AI automation expert from Sylhet, Bangladesh, with 500+ projects and 179 five-star Fiverr reviews.", body)
+    page("about/", "About Kamrul Islam, WordPress Web Designer | WebKamrul", "Kamrul Islam is a WordPress web designer and AI automation expert from Sylhet, Bangladesh, with 500+ projects and 179 five-star Fiverr reviews.", body)
 
 
 # ===================== Approach =====================
@@ -342,7 +344,7 @@ def approach():
 <section class="sec"><div class="wrap">{head(3, "Your team", "One person, <em>three</em> jobs.", "You explain your business once. The same person designs, connects and supports your site.")}
 <div class="g3">{"".join(f'<div class="post role" data-up style="--i:{i}"><div class="pic"><img src="../assets/img/{im}.webp" alt="{alt}" width="600" height="400" loading="lazy" style="object-position:center"></div><div class="post-b"><p class="cap">{a}</p><h3>{t}</h3><p class="txt">{d}</p></div></div>' for i, (im, a, t, d, alt) in enumerate(roles))}</div></div></section>
 <section class="panel voice">{pic(r, "quote")}<figure><span class="stars" role="img" aria-label="Five stars">★★★★★</span><blockquote style="margin:0"><p class="say" data-words>“He went above and beyond at every turn, a true professional with real integrity.”</p></blockquote><figcaption>jcmentor, five-star review on Fiverr</figcaption></figure></section>'''
-    page("approach/", "Approach | WebKamrul", "How a website project with Kamrul works: a free call, a fixed quote, design and build in about 7 days, then launch and support.", body)
+    page("approach/", "How I Build Your Website in About 7 Days | WebKamrul", "How a website project with Kamrul works: a free call, a fixed quote, design and build in about 7 days, then launch and support.", body)
 
 
 # ===================== Insights =====================
@@ -354,7 +356,7 @@ def insights():
 <h2 class="more">More guides</h2><div class="g3">{"".join(post_card(r, p, i % 3) for i, p in enumerate(POSTS[1:]))}<a class="svc deep" href="{MAIN}blog/" target="_blank" rel="noopener" data-up><div class="svc-top"><span class="ic">{ic("arrow")}</span></div><h3>More on webkamrul.com</h3><p class="txt">New guides are published on my main website first.</p></a></div></div></section>
 <section class="panel green glow ask"><div><p class="cap">Ask me anything</p><h2 data-words>Got a question about <em>your</em> website?</h2><p class="lead">Type it here and it opens in WhatsApp, ready to send. I read every message myself.</p></div>
 <form><label class="sm" for="q">Your question</label><div class="ask-f"><input id="q" name="q" required placeholder="How do I get more calls?"><button class="btn lime" type="submit">Ask{circ()}</button></div><p class="sm txt">No sign-up. You press send in WhatsApp.</p></form></section>'''
-    page("insights/", "Insights | WebKamrul", "Plain guides on website costs, WordPress, AI chatbots, automation and local SEO for small business owners.", body)
+    page("insights/", "Website, AI and Local SEO Guides | WebKamrul", "Plain guides on website costs, WordPress, AI chatbots, automation and local SEO for small business owners.", body)
     for i, p in enumerate(POSTS):
         n, root = POSTS[(i + 1) % len(POSTS)], "../../"
         b = f'''<article><header class="art-h"><nav class="crumb" aria-label="Breadcrumb"><a href="../">Insights</a>/<b>{p[2]}</b></nav><h1 data-words>{p[1]}</h1><p class="lead">{p[4]}</p><p class="by"><img src="{root}assets/img/kamrul-96.webp" alt="" width="32" height="32"><b>Kamrul Islam</b><span class="meta sm"><span>{POST_DATE}</span><span>{mins(p[0])} min read</span></span></p></header>
@@ -375,7 +377,7 @@ def contact():
 <section class="panel green glow next"><div class="head"><h2 data-words style="margin:0">What happens <em>next.</em></h2><p class="lead">No pressure and no sales pitch. Just a clear path from your message to a plan you can say yes or no to.</p></div>
 <ol class="g3">{"".join(f'<li data-up style="--i:{i}"><p class="cap">{circ(k)}{i + 1:02d} · {w}</p><h3>{t}</h3><p class="txt">{d}</p></li>' for i, (k, w, t, d) in enumerate(steps))}</ol></section>'''
     end = f'<section class="panel cta" style="padding-top:136px">{pic(r, "cta")}{footer(r, True)}</section>'
-    page("contact/", "Contact | WebKamrul", "Contact Kamrul Islam by email, WhatsApp or a free 30-minute call about your website, chatbot or automation.", body, end=end)
+    page("contact/", "Contact Kamrul, Web Designer for Small Business | WebKamrul", "Contact Kamrul Islam by email, WhatsApp or a free 30-minute call about your website, chatbot or automation.", body, end=end)
 
 
 def extras():
