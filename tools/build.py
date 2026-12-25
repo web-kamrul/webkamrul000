@@ -170,7 +170,10 @@ def page(path, title, desc, body, canonical=None, end=None, kind="website", root
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{SITE + path}">
-<meta property="og:image" content="{SITE}assets/img/og.jpg">
+<meta property="og:image" content="{SITE}assets/img/og-kamrul.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kamrul Islam, WordPress web designer and AI automation expert">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f3d2e">
 <link rel="icon" type="image/png" sizes="192x192" href="{root}assets/img/favicon.png?v={ver("img/favicon.png")}">
