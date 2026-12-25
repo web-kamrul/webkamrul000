@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Builds every page of the site. Edit the text here, then run: python3 tools/build.py"""
+import hashlib
 import html
 import json
 import re
@@ -35,6 +36,11 @@ ICONS = {
     "key": '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/>',
     "clock": '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>',
 }
+
+
+def ver(path):
+    # Changes when the file changes, so browsers never pair a new page with an old cached file.
+    return hashlib.md5((ROOT / "assets" / path).read_bytes()).hexdigest()[:8]
 
 
 def ic(name, cls=""):
@@ -168,7 +174,7 @@ def page(path, title, desc, body, canonical=None, end=None, kind="website", root
 <meta name="theme-color" content="#1f3d2e">
 <link rel="icon" href="{root}assets/img/favicon.png">
 <link rel="preload" href="{root}assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{root}assets/css/style.css">
+<link rel="stylesheet" href="{root}assets/css/style.css?v={ver("css/style.css")}">
 <script>(function(d){{d.classList.add('js');try{{var t=localStorage.getItem('wk-theme');if(t)d.dataset.theme=t}}catch(e){{}}}})(document.documentElement)</script>
 {extra}</head>
 <body>
@@ -185,7 +191,7 @@ def page(path, title, desc, body, canonical=None, end=None, kind="website", root
 {body}
 </main>
 {cta(root) if end is None else end}
-<script src="{root}assets/js/main.js" defer></script>
+<script src="{root}assets/js/main.js?v={ver("js/main.js")}" defer></script>
 </body>
 </html>
 '''
