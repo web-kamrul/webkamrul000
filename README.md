@@ -10,6 +10,8 @@ Plain HTML, CSS and JavaScript. No framework and no build service, so GitHub Pag
 2. Run `python3 tools/build.py`. It rewrites every HTML page.
 3. Commit and push.
 
+After a change in `assets/`, run the build again too: it updates the version number on the CSS and JS links, so visitors get the new files at once.
+
 Colours and spacing are in `assets/css/style.css`. Animations, the menu and the question box are in `assets/js/main.js`.
 
 ## Good to know
