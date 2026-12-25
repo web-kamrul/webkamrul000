@@ -14,7 +14,8 @@ Colours and spacing are in `assets/css/style.css`. Animations, the menu and the 
 
 ## Good to know
 
-- The contact form opens WhatsApp or the visitor's email app with the message ready to send. Nothing is stored here.
+- The contact form uses the same receiver as webkamrul.com: a Google Apps Script that saves each lead to the WebKamrul Leads sheet and emails it. Who gets the email is set by `NOTIFY_EMAIL` in that script.
+- The Cloudflare Turnstile widget must list `web-kamrul.github.io` as a hostname, or the form falls back to email and WhatsApp links.
 - The blog articles point search engines to the originals on webkamrul.com (canonical link), so the two sites do not compete.
 - The previous portfolio is kept on the `backup/old-portfolio` branch.
 
