@@ -79,19 +79,17 @@ def head(n, label, title, lead="", extra=""):
 NAV = [("Services", "services/"), ("Work", "work/"), ("About", "about/"),
        ("Approach", "approach/"), ("Insights", "insights/"), ("Contact", "contact/")]
 
+# Same projects, screenshots and links as Featured Work on webkamrul.com. An empty link makes a card without a link.
 WORK = [
-    ("Apex Roof Coatings", "work-apex-commercial", "Trades", "Melbourne, Australia", "https://apexcommercialroofing.com.au/", "Commercial roofing website with a before and after slider, featured projects and a free quote form."),
-    ("Four Star Medical Center", "work-four-star", "Healthcare", "Ajman, UAE", "https://fourstarmedicalcenter.com/", "Medical centre website with online appointment booking, WhatsApp chat and doctor pages."),
-    ("DCG Plumbing", "work-dcg-plumbing", "Trades", "Mornington Peninsula, Australia", "https://dcgplumbing.com.au/", "Local plumber website with a suburbs section, click-to-call and Google reviews."),
-    ("SK Metal Works Ltd", "work-sk-metal", "Engineering", "Christchurch, New Zealand", "https://skmetalworksltd.com/", "Welding and fabrication website with a quote request page and project gallery."),
-    ("Falconpilot Media", "work-falconpilot-media", "Agency", "Dubai, UAE", "https://falconpilotmedia.com/", "Marketing agency website with a lead request form, portfolio and filtered blog."),
-    ("S&amp;S Carpentry", "work-sons-carpent", "Trades", "Melbourne, Australia", "https://ssonscarpentry.com.au/", "Family carpentry business with a photo gallery, job videos and free quote form."),
-    ("Young Construct", "work-young-construct", "Trades", "Melbourne, Australia", "https://youngconstruct.com.au/", "Renovation builder with service area pages for local search and a project gallery."),
-    ("Elite Plumbing &amp; Drains", "work-elite-plumbing", "Trades", "Melbourne, Australia", "https://eliteplumbingdrains.com.au/", "24/7 plumber website with emergency call buttons and a service area map."),
-    ("Rapid Line Boring", "work-rapid-line", "Engineering", "Victoria, Australia", "https://rapidlineboring.com.au/", "Mobile machining website with a detailed quote form and recent work photos."),
-    ("C.H. Building", "work-ch-building", "Trades", "Bayside Melbourne, Australia", "https://chbuilding.com.au/", "Building company website with a consultation form and downloadable portfolio."),
-    ("Grassroots Media", "work-grassroots-media", "Agency", "Kingston, Jamaica", "https://grassrootsmediaonline.com/", "Video production studio with work shown as reels and a budget based quote form."),
-    ("A4H Outsourcing", "work-a4h-outsourcing", "Business", "Chattogram, Bangladesh", "https://a4hgroup.com/", "Outsourcing company website with eleven services, clearly organised."),
+    ("Four Star Medical Center", "project-four-star", "Healthcare", "Ajman, UAE", "https://fourstarmedicalcenter.com/", "Dental and medical clinic website with online appointment booking and WhatsApp chat."),
+    ("Quiet Giants", "project-quiet-giants", "Creative", "Los Angeles, USA", "https://quietgiants.com/", "Creative studio website for productions, campaigns and live experiences."),
+    ("Inspiration Publishing", "project-inspiration-publishing", "Publishing", "Kingston, Jamaica", "https://inspirationpublishingonline.com/", "Christian book publisher website with a book slider, author pages and services."),
+    ("Falconpilot Media", "project-falconpilot-media", "Agency", "Dubai, UAE", "https://falconpilotmedia.com/", "Digital marketing agency website for the UAE and GCC with a free Flight Check request form."),
+    ("SK Metal Works Ltd", "project-sk-metal-works", "Engineering", "Christchurch, New Zealand", "https://skmetalworksltd.com/", "Welding and metal fabrication website with quote request and call buttons."),
+    ("Sahl Horan", "project-sahl-horan", "Trades", "Jubail, Saudi Arabia", "https://sahlhoran.com/", "Electrical contractor website with a clear services menu, call button and WhatsApp chat."),
+    ("Guardian Tracking", "project-guardian-tracking", "Technology", "GPS tracking", "", "GPS vehicle and asset tracking website with live map previews and a Book a demo button."),
+    ("A4H Outsourcing &amp; Supplier", "project-a4h", "Business", "Chattogram, Bangladesh", "https://a4hgroup.com/", "Manpower outsourcing and business support website with every service easy to find."),
+    ("Grassroots Media", "project-grassroots-media", "Agency", "Kingston, Jamaica", "https://grassrootsmediaonline.com/", "Video production and brand storytelling website with a free consultation button."),
 ]
 
 POSTS = [
@@ -117,9 +115,10 @@ def mins(slug):
 
 
 def work_card(root, w, i=0):
-    return (f'<a class="post" href="{w[4]}" target="_blank" rel="noopener" data-up style="--i:{i}"><div class="pic">'
-            f'<img src="{root}assets/img/{w[1]}.webp" alt="{w[0]} website homepage" width="1024" height="576" loading="lazy"><span class="tag">{w[2]}</span></div>'
-            f'<div class="post-b"><p class="meta sm"><span>{w[3]}</span></p><h3>{w[0]}</h3><p class="txt">{w[5]}</p></div></a>')
+    tag, href = ("a", f' href="{w[4]}" target="_blank" rel="noopener"') if w[4] else ("div", "")
+    return (f'<{tag} class="post"{href} data-up style="--i:{i}"><div class="pic">'
+            f'<img src="{root}assets/img/{w[1]}.webp" alt="{w[0]} website homepage" width="1920" height="1080" loading="lazy"><span class="tag">{w[2]}</span></div>'
+            f'<div class="post-b"><p class="meta sm"><span>{w[3]}</span></p><h3>{w[0]}</h3><p class="txt">{w[5]}</p></div></{tag}>')
 
 
 def post_card(root, p, i=0):
@@ -240,8 +239,8 @@ def home():
 <section class="sec"><div class="wrap">{head(2, "Services", "Everything you need to <em>win</em> customers.", "Three areas, one person. Pick one service or combine them, and grow when you are ready.")}<div class="g3">{cards}</div></div></section>
 <section class="panel impact">{pic(r, "impact")}{cap(3, "Results")}
 <h2 data-words>Every project is built to bring in <em>calls, bookings</em> and sales.</h2>
-<div class="impact-row"><p class="sm">Review count is from my Fiverr seller profile. The 12 websites are on the work page.</p>
-<ul class="bars"><li data-up><div class="num">5.0</div><p class="sm">Average rating on Fiverr, from 179 reviews</p></li><li data-up style="--i:1"><div class="num">12</div><p class="sm">Live client websites you can open today</p></li><li data-up style="--i:2"><div class="num">7</div><p class="sm">Days to launch for most business websites</p></li></ul></div></section>
+<div class="impact-row"><p class="sm">Review count is from my Fiverr seller profile. The 8 websites are on the work page.</p>
+<ul class="bars"><li data-up><div class="num">5.0</div><p class="sm">Average rating on Fiverr, from 179 reviews</p></li><li data-up style="--i:1"><div class="num">8</div><p class="sm">Live client websites you can open today</p></li><li data-up style="--i:2"><div class="num">7</div><p class="sm">Days to launch for most business websites</p></li></ul></div></section>
 <section class="panel green glow steps">{head(4, "Approach", "From call to launch in a <em>week.</em>", "A clear path from first conversation to live website, so you always know what happens next.")}
 <ol class="stairs">{"".join(f'<li data-up style="--i:{i}"><p class="cap"><span class="dot"></span>{i + 1:02d} · {a}</p><h3>{b}</h3><p class="txt">{c}</p></li>' for i, (a, b, c) in enumerate(stairs))}</ol></section>
 <section class="sec"><div class="wrap">{head(5, "Selected work", "Real sites for <em>real</em> businesses.", extra=btn("All projects", "work/", "line"))}<div class="g3">{"".join(work_card(r, w, i) for i, w in enumerate(WORK[:3]))}</div></div></section>
@@ -300,10 +299,10 @@ def services():
 def work():
     r, f = "../", WORK[0]
     body = f'''<section class="plain"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a>/<b>Work</b></nav>
-<div class="plain-row"><h1 data-words>Websites you can open and <em>try.</em></h1><p class="lead" data-up>Twelve live client websites for trades, engineering firms, a medical centre and agencies, across five countries.</p></div>
-<a class="feat" href="{f[4]}" target="_blank" rel="noopener" data-up><div class="pic"><img src="../assets/img/{f[1]}.webp" alt="{f[0]} website homepage" width="1536" height="861"><span class="tag">{f[2]}</span></div><div class="feat-b"><p class="meta sm"><b class="cap new">Featured</b><span>{f[3]}</span></p><h2>{f[0]}</h2><p class="lead">{f[5]}</p><span class="btn">Visit website{circ()}</span></div></a>
+<div class="plain-row"><h1 data-words>Websites you can open and <em>try.</em></h1><p class="lead" data-up>Recent client websites for a medical centre, agencies, a publisher, engineering and trades, from Dubai to Christchurch.</p></div>
+<a class="feat" href="{f[4]}" target="_blank" rel="noopener" data-up><div class="pic"><img src="../assets/img/{f[1]}.webp" alt="{f[0]} website homepage" width="1920" height="1080"><span class="tag">{f[2]}</span></div><div class="feat-b"><p class="meta sm"><b class="cap new">Featured</b><span>{f[3]}</span></p><h2>{f[0]}</h2><p class="lead">{f[5]}</p><span class="btn">Visit website{circ()}</span></div></a>
 <h2 class="more">More client websites</h2><div class="g3">{"".join(work_card(r, w, i % 3) for i, w in enumerate(WORK[1:]))}<a class="svc deep" href="../contact/" data-up><div class="svc-top"><span class="ic">{ic("arrow")}</span></div><h3>Your website could be next.</h3><p class="txt">Tell me your industry and I will share the closest examples I have.</p></a></div></div></section>'''
-    page("work/", "WordPress Website Portfolio: 12 Live Projects | WebKamrul", "Twelve live client websites designed and built by Kamrul Islam for businesses in Australia, New Zealand, the UAE, Jamaica and Bangladesh.", body)
+    page("work/", "WordPress Website Portfolio and Projects | WebKamrul", "Recent client websites designed and built by Kamrul Islam for businesses in the US, UAE, Saudi Arabia, New Zealand, Jamaica and Bangladesh.", body)
 
 
 # ===================== About =====================
@@ -325,7 +324,7 @@ def about():
 <div class="acts" style="margin-top:32px">{btn("Read all reviews", MAIN + "reviews/", "line")}</div></div></section>
 <section class="sec"><div class="wrap">{head(3, "Time zones", "One desk, <em>many</em> time zones.", "I plan calls around your day and keep you updated by WhatsApp, email or video.")}
 <div class="g3">{"".join(f'<div class="place {c}" data-up style="--i:{i}"><div class="place-t"><span class="pill" style="padding:0"><span class="dot"></span>{k}</span><span class="cap" data-tz="{z}"></span></div><h3>{t}</h3><p class="txt">{d}</p></div>' for i, (c, k, z, t, d) in enumerate(places))}</div></div></section>
-<section class="panel band"><div>{cap(4, "Client work")}<h2 data-words>See the work for <em>yourself.</em></h2><p class="lead">Twelve live websites you can open and try, from roofing in Melbourne to a medical centre in the UAE.</p><div class="acts">{btn("See my work", "../work/", "lime")}</div></div><img class="band-pic" src="../assets/img/mist.webp" alt="" width="1300" height="868" loading="lazy"></section>'''
+<section class="panel band"><div>{cap(4, "Client work")}<h2 data-words>See the work for <em>yourself.</em></h2><p class="lead">Recent websites you can open and try, from a medical centre in the UAE to metal works in New Zealand.</p><div class="acts">{btn("See my work", "../work/", "lime")}</div></div><img class="band-pic" src="../assets/img/mist.webp" alt="" width="1300" height="868" loading="lazy"></section>'''
     page("about/", "About Kamrul Islam, WordPress Web Designer | WebKamrul", "Kamrul Islam is a WordPress web designer and AI automation expert from Sylhet, Bangladesh, with 500+ projects and 179 five-star Fiverr reviews.", body)
 
 
