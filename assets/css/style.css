@@ -363,6 +363,13 @@
 	.fields ::placeholder { color: var(--mute); }
 	.send { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 26px; }
 	.send .sm { flex: 1 1 100%; color: var(--mute); }
+	.trap { position: absolute; left: -9999px; }
+	.ts:not(:empty) { margin-top: 16px; }
+	.msg:not(:empty) { margin-top: 20px; padding: 14px 18px; border-radius: 14px; font-weight: 500; }
+	.msg.ok { background: #e3f5c4; color: #1f3d2e; }
+	.msg.err { background: #fbe4df; color: #7d2216; }
+	.msg a { text-decoration: underline; text-underline-offset: 3px; }
+	.btn:disabled { opacity: .6; cursor: progress; }
 	.next { margin-top: 160px; padding: 56px 56px 64px; }
 	.next .g3 { gap: 0; }
 	.next li { padding: 8px 28px; border-left: 1px solid rgba(244, 243, 238, .16); }
